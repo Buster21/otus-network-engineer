@@ -7,61 +7,32 @@
 
 ### 1. Таблица настройки интерфейсов Underlay (Площадка 1: `10.1.0.0/16`)
 
-  
-
 | Девайс | Интерфейс | Назначение / Сосед | IP-адрес / Маска | Параметры L3 и OSPF (Arista EOS) |
-
 | :--- | :--- | :--- | :--- | :--- |
-
 | **Spine-1** | `Loopback0` | Router-ID | `10.1.0.1/32` | `area 0`, `passive-interface` |
-
 | **Spine-1** | `Ethernet1` | P2P → **Leaf-1** | `10.1.8.0/31` | `no switchport`, `mtu 9100`, `ip ospf network point-to-point`, `area 0` |
-
 | **Spine-1** | `Ethernet2` | P2P → **Leaf-2** | `10.1.8.2/31` | `no switchport`, `mtu 9100`, `ip ospf network point-to-point`, `area 0` |
-
 | **Spine-1** | `Ethernet3` | P2P → **Leaf-3** | `10.1.8.4/31` | `no switchport`, `mtu 9100`, `ip ospf network point-to-point`, `area 0` |
-
 | **Spine-2** | `Loopback0` | Router-ID | `10.1.0.2/32` | `area 0`, `passive-interface` |
-
 | **Spine-2** | `Ethernet1` | P2P → **Leaf-1** | `10.1.9.0/31` | `no switchport`, `mtu 9100`, `ip ospf network point-to-point`, `area 0` |
-
 | **Spine-2** | `Ethernet2` | P2P → **Leaf-2** | `10.1.9.2/31` | `no switchport`, `mtu 9100`, `ip ospf network point-to-point`, `area 0` |
-
 | **Spine-2** | `Ethernet3` | P2P → **Leaf-3** | `10.1.9.4/31` | `no switchport`, `mtu 9100`, `ip ospf network point-to-point`, `area 0` |
-
 | **Leaf-1** | `Loopback0` | Router-ID | `10.1.0.17/32` | `area 0`, `passive-interface` |
-
 | **Leaf-1** | `Loopback1` | VTEP Source | `10.1.1.17/32` | `area 0`, `passive-interface` |
-
 | **Leaf-1** | `Ethernet1` | P2P → **Spine-1** | `10.1.8.1/31` | `no switchport`, `mtu 9100`, `ip ospf network point-to-point`, `area 0` |
-
 | **Leaf-1** | `Ethernet2` | P2P → **Spine-2** | `10.1.9.1/31` | `no switchport`, `mtu 9100`, `ip ospf network point-to-point`, `area 0` |
-
 | **Leaf-2** | `Loopback0` | Router-ID | `10.1.0.18/32` | `area 0`, `passive-interface` |
-
 | **Leaf-2** | `Loopback1` | VTEP Source | `10.1.1.18/32` | `area 0`, `passive-interface` |
-
 | **Leaf-2** | `Ethernet1` | P2P → **Spine-1** | `10.1.8.3/31` | `no switchport`, `mtu 9100`, `ip ospf network point-to-point`, `area 0` |
-
 | **Leaf-2** | `Ethernet2` | P2P → **Spine-2** | `10.1.9.3/31` | `no switchport`, `mtu 9100`, `ip ospf network point-to-point`, `area 0` |
-
 | **Leaf-3** | `Loopback0` | Router-ID | `10.1.0.19/32` | `area 0`, `passive-interface` |
-
 | **Leaf-3** | `Loopback1` | VTEP Source | `10.1.1.19/32` | `area 0`, `passive-interface` |
-
 | **Leaf-3** | `Ethernet1` | P2P → **Spine-1** | `10.1.8.5/31` | `no switchport`, `mtu 9100`, `ip ospf network point-to-point`, `area 0` |
-
 | **Leaf-3** | `Ethernet2` | P2P → **Spine-2** | `10.1.9.5/31` | `no switchport`, `mtu 9100`, `ip ospf network point-to-point`, `area 0` |
-
-| **Leaf-3** | `Ethernet3` | Стык → **Edge-1** | `10.1.4.0/31` | `no switchport`, **без OSPF** (в Overlay / VRF) |
-
-| **Leaf-3** | `Ethernet4` | Стык → **Edge-2 (Вирты)** | `10.1.4.2/31` | `no switchport`, **без OSPF** (в Overlay / VRF) |
-
-  
+ 
 
 ---
-
-  
+ 
 
 ### 2. План работ: Настройка Underlay-сети (OSPF Area 0)
 
@@ -117,20 +88,12 @@
 
 - [ ] **Связность VTEP и MTU:** С `Leaf-1` проверить прохождение трафика и Jumbo Frames до VTEP-адресов соседей (`ping 10.1.1.18 source 10.1.1.17 size 9000 df-bit` и `ping 10.1.1.19 source 10.1.1.17 size 9000 df-bit`).
 
-  
-
 ---
 
-  
-
 ### 3. Общие примеры проверок и результаты
-
-  
-
+ 
 Проверка соседей OSPF с `Spine-1` -> в выводе видим 3 соседа (лифа), определяем их по Router-ID (`10.1.0.17`–`10.1.0.19`):<br>
 ![Соседи OSPF на Spine-1](./spine_1_ospf_neig.png)
-
-  
 
 Проверка достижимости с `OST-LEAF-3` до IP VTEP `OST-LEAF-1` (`10.1.1.17/32`) -> в выводе видим 2 эквивалентных маршрута (ECMP через `Spine-1` и `Spine-2`):<br>
 ![Маршруты ECMP на Leaf-3](./leaf_3_ospf_route_leaf_1_vtep.png)
