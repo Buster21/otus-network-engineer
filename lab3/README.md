@@ -422,6 +422,18 @@ Instance  VRF      System Id        Type Interface          SNPA              St
 
 Проверка связанности между лифами:
 ```
+ost-leaf-1#ping 10.1.1.18 source 10.1.1.17
+PING 10.1.1.18 (10.1.1.18) from 10.1.1.17 : 72(100) bytes of data.
+80 bytes from 10.1.1.18: icmp_seq=1 ttl=63 time=6.41 ms
+80 bytes from 10.1.1.18: icmp_seq=2 ttl=63 time=4.05 ms
+80 bytes from 10.1.1.18: icmp_seq=3 ttl=63 time=2.49 ms
+80 bytes from 10.1.1.18: icmp_seq=4 ttl=63 time=2.24 ms
+80 bytes from 10.1.1.18: icmp_seq=5 ttl=63 time=2.28 ms
+
+--- 10.1.1.18 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 24ms
+rtt min/avg/max/mdev = 2.244/3.495/6.408/1.602 ms, ipg/ewma 5.919/4.864 ms
+
 ost-leaf-1#ping 10.1.0.19 source 10.1.0.17
 PING 10.1.0.19 (10.1.0.19) from 10.1.0.17 : 72(100) bytes of data.
 80 bytes from 10.1.0.19: icmp_seq=1 ttl=63 time=9.32 ms
