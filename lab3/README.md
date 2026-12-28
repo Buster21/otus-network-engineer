@@ -258,7 +258,7 @@ interface Ethernet2
 !
 router isis 1 
 	net 49.0001.0100.0100.0018.00 
-	is-hostname ost-leaf-1 
+	is-hostname ost-leaf-2
 	is-type level-1 
 	router-id ipv4 10.1.0.18
 	!
@@ -418,4 +418,33 @@ Instance  VRF      System Id        Type Interface          SNPA              St
   Supported Address Families: IPv4
   Neighbor Supported Address Families: IPv4
 1         default  ost-leaf-2       L1   Ethernet2          P2P               UP    23          18   
+```
+
+Проверка связанности между лифами:
+```
+ost-leaf-1#ping 10.1.0.19 source 10.1.0.17
+PING 10.1.0.19 (10.1.0.19) from 10.1.0.17 : 72(100) bytes of data.
+80 bytes from 10.1.0.19: icmp_seq=1 ttl=63 time=9.32 ms
+80 bytes from 10.1.0.19: icmp_seq=2 ttl=63 time=4.27 ms
+80 bytes from 10.1.0.19: icmp_seq=3 ttl=63 time=2.56 ms
+80 bytes from 10.1.0.19: icmp_seq=4 ttl=63 time=2.72 ms
+80 bytes from 10.1.0.19: icmp_seq=5 ttl=63 time=3.39 ms
+
+--- 10.1.0.19 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 34ms
+rtt min/avg/max/mdev = 2.560/4.452/9.317/2.506 ms, ipg/ewma 8.387/6.785 ms
+ost-leaf-1#ping 10.1.1.19 source 10.1.1.19
+ping: bind: Cannot assign requested address
+ost-leaf-1#ping 10.1.1.19 source 10.1.1.17
+PING 10.1.1.19 (10.1.1.19) from 10.1.1.17 : 72(100) bytes of data.
+80 bytes from 10.1.1.19: icmp_seq=1 ttl=63 time=6.30 ms
+80 bytes from 10.1.1.19: icmp_seq=2 ttl=63 time=3.48 ms
+80 bytes from 10.1.1.19: icmp_seq=3 ttl=63 time=5.10 ms
+80 bytes from 10.1.1.19: icmp_seq=4 ttl=63 time=3.22 ms
+80 bytes from 10.1.1.19: icmp_seq=5 ttl=63 time=3.00 ms
+
+--- 10.1.1.19 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 24ms
+rtt min/avg/max/mdev = 3.001/4.222/6.303/1.276 ms, ipg/ewma 6.117/5.202 ms
+ost-leaf-1#
 ```
