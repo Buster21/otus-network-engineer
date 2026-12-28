@@ -35,7 +35,7 @@
 | **Spine-1** | `Ethernet3` | P2P → **Leaf-3** | `10.1.8.4/31` | `no switchport`, `mtu 9100`, `isis enable 1`, `isis network point-to-point`, `bfd interval 100 min-rx 100 multiplier 3` |
 | **Spine-2** | `Loopback0` | Router-ID | `10.1.0.2/32` | `isis enable 1`, `isis passive` |
 | **Spine-2** | `Ethernet1` | P2P → **Leaf-1** | `10.1.9.0/31` | `no switchport`, `mtu 9100`, `isis enable 1`, `isis network point-to-point`, `bfd interval 100 min-rx 100 multiplier 3` |
-| **Spine-2** | `Ethernet2` | P2P → **Leaf-2** | `10.1.9.2/31` | `no switchport`, `mtu 9100`, `isis enable 1`, `isis network point-to-point`, `bfd interval 100 min-rx 100 multiplier 3` |
+| **Spine-2** | `Ethernet2` | P2P → **Leaf-2** | `10.1.9.2/31` | `no switchport`, `mtu 9100`, `isis enacble 1`, `isis network point-to-point`, `bfd interval 100 min-rx 100 multiplier 3` |
 | **Spine-2** | `Ethernet3` | P2P → **Leaf-3** | `10.1.9.4/31` | `no switchport`, `mtu 9100`, `isis enable 1`, `isis network point-to-point`, `bfd interval 100 min-rx 100 multiplier 3` |
 | **Leaf-1** | `Loopback0` | Router-ID | `10.1.0.17/32` | `isis enable 1`, `isis passive` |
 | **Leaf-1** | `Loopback1` | VTEP Source | `10.1.1.17/32` | `isis enable 1`, `isis passive` |
@@ -119,6 +119,7 @@ interface Ethernet3
 !
 router isis 1
    net 49.0001.0100.0100.0001.00
+   router-id ipv4 10.1.0.1
    is-hostname ost-spine-1
    is-type level-1
    !
@@ -169,6 +170,7 @@ router isis 1
    net 49.0001.0100.0100.0002.00
    is-hostname ost-spine-2
    is-type level-1
+   router-id ipv4 10.1.0.2
    !
    address-family ipv4 unicast
       bfd default
@@ -214,6 +216,7 @@ router isis 1
    net 49.0001.0100.0100.0017.00
    is-hostname ost-leaf-1
    is-type level-1
+   router-id ipv4 10.1.0.17
    !
    address-family ipv4 unicast
       bfd default
@@ -254,14 +257,59 @@ interface Ethernet2
    isis enable 1
 !
 router isis 1 
-	net 49.0001.0100.0100.0017.00 
+	net 49.0001.0100.0100.0018.00 
 	is-hostname ost-leaf-1 
 	is-type level-1 
+	router-id ipv4 10.1.0.18
 	!
 	address-family ipv4 unicast
 		bfd default
 !
 ```
+
+### 4.5. ost-leaf-3
+```
+hostname ost-leaf-3
+ip routing
+!
+interface Loopback0
+   description Router-ID
+   ip address 10.1.0.19/32
+   isis enable 1
+   isis passive
+!
+interface Loopback1
+   description VTEP Source
+   ip address 10.1.1.19/32
+   isis enable 1
+   isis passive
+!
+interface Ethernet1
+   description P2P -> ost-spine-1
+   no switchport
+   ip address 10.1.8.5/31
+   bfd interval 100 min-rx 100 multiplier 3
+   isis enable 1
+   isis network point-to-point
+!
+interface Ethernet2
+   description P2P -> ost-spine-2
+   no switchport
+   ip address 10.1.9.5/31
+   bfd interval 100 min-rx 100 multiplier 3
+   isis enable 1
+   isis network point-to-point
+!
+router isis 1
+   net 49.0001.0100.0100.0019.00
+   router-id ipv4 10.1.0.19
+   is-hostname ost-leaf-3
+   is-type level-1
+   !
+   address-family ipv4 unicast
+      bfd default
+```
+
 
 ### ПРОВЕРКИ
 Не стартует соседство ISIS:
@@ -359,7 +407,7 @@ Instance  VRF      System Id        Type Interface          SNPA              St
    
   Area addresses: 49.0001
   SNPA: P2P
-  Router ID: 0.0.0.0
+  Router ID: 10.1.0.17
   Advertised Hold Time: 30
   State Changed: 00:09:47 ago at 2026-12-28 08:21:26
   IPv4 Interface Address: 10.1.8.1
