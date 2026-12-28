@@ -247,6 +247,7 @@ interface Ethernet1
    ip address 10.1.8.3/31
    bfd interval 100 min-rx 100 multiplier 3
    isis enable 1
+   isis network point-to-point
 !
 interface Ethernet2
    description P2P -> ost-spine-2
@@ -255,6 +256,7 @@ interface Ethernet2
    ip address 10.1.9.3/31
    bfd interval 100 min-rx 100 multiplier 3
    isis enable 1
+   isis network point-to-point
 !
 router isis 1 
 	net 49.0001.0100.0100.0018.00 
